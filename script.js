@@ -131,19 +131,28 @@ let form = document.querySelector("form").addEventListener('submit', function (e
 // save the input value to local Storage
 let input = document.querySelector("input[type='text']");
 let profileSpan = document.querySelector("#profile span");
+let heroCard = document.querySelector(".hero-card .person .avatar");
+let heroCardName = document.querySelector(".hero-card b");
 let savedName = localStorage.getItem("inputValue");
 if (savedName) {
     input.value = savedName;
     profileSpan.textContent = savedName.trim().charAt(0).toUpperCase();
+    heroCard.textContent = savedName.trim().charAt(0).toUpperCase();
+    heroCardName.textContent = savedName.trim().charAt(0).toUpperCase() +savedName.trim().slice(1);
 }
 // localStorage.getItem("inputValue") ? input.value = localStorage.getItem("inputValue") : input.value = "";
-input.addEventListener('input', function () {
+input.addEventListener('input', function (e) {
+    e.preventDefault()
     let str = input.value.trim();
     if (str.length > 0) {
         profileSpan.textContent = str.charAt(0).toUpperCase();
+        heroCard.textContent = str.charAt(0).toUpperCase();
+        heroCardName.textContent = str.charAt(0).toUpperCase() + str.slice(1);
     }
     else {
-        profileSpan.textContent = "";
+        profileSpan.innerHTML = '<i class="fa-solid fa-circle-user"></i>';
+        heroCard.innerHTML = '<i class="fa-solid fa-circle-user"></i>';
+        heroCardName.textContent = "UserName";
     }
     localStorage.setItem("inputValue", str);
     // document.querySelector("#name").value;
