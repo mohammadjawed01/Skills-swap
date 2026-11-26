@@ -837,6 +837,15 @@ body.dark .hero-card {
     font-weight: 800;
 }
 
+.hero-card .person .avatar i{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 50px;
+    width: 50px;
+    background-color: transparent;
+}
+
 .person b {
     font-weight: bolder;
 }
